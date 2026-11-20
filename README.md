@@ -12,7 +12,9 @@ FineUI.Core.Examples.RazorPages 是 FineUI 官方完整示例项目。本仓库�
 
 项目文件已声明从公共软件包仓库获取的 NuGet 包 `FineUI.Core`。正常联网构建时，包管理器会自动还原依赖。
 
-## 原生 Excel 示例
+## 原生 Excel 示例（企业版）
+
+生成原生 Excel 工作簿需要 FineUI 企业版。项目使用社区版时，调用 Excel 导出 API 会返回 HTTP 403；可以继续运行 HTML 表格和其他社区版示例。
 
 在“表格 → 导出与下载（Excel）”中打开 MiniExcel 和 ClosedXML 基础页，可以分别下载同一份订单数据。两页调用 `ExcelExporter.ExportAsync`，各自设置 `ExcelExportOptions.Engine`。项目为演示两个引擎同时引用 [MiniExcel 1.47.0](https://www.nuget.org/packages/MiniExcel/1.47.0) 和 [ClosedXML 0.105.1](https://www.nuget.org/packages/ClosedXML/0.105.1)。
 
