@@ -7,7 +7,7 @@ using static ExcelExportExamples.ExcelExampleData;
 
 namespace FineUI.Core.Examples.RazorPages.Pages.GridExport
 {
-    public sealed partial class RowCommandModel : ExcelExampleModel
+    public sealed partial class RowCommandModel : ExcelExamplePageBase
     {
         public RowCommandModel() : base("OrderNo", "CustomerName", "Amount")
         {

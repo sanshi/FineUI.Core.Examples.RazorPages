@@ -8,7 +8,7 @@ using static ExcelExportExamples.ExcelExampleData;
 
 namespace FineUI.Core.Examples.RazorPages.Pages.GridExport
 {
-    public sealed partial class EmptyValuesModel : ExcelExampleModel
+    public sealed partial class EmptyValuesModel : ExcelExamplePageBase
     {
         public EmptyValuesModel() : base("Amount", "CreatedAt")
         {

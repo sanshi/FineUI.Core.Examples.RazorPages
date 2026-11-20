@@ -7,7 +7,7 @@ using static ExcelExportExamples.ExcelExampleData;
 
 namespace FineUI.Core.Examples.RazorPages.Pages.GridExport
 {
-    public sealed partial class RowDoubleClickModel : ExcelExampleModel
+    public sealed partial class RowDoubleClickModel : ExcelExamplePageBase
     {
         public RowDoubleClickModel() : base("OrderNo", "CustomerName", "Amount")
         {

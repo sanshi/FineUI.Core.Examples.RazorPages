@@ -7,7 +7,7 @@ using static ExcelExportExamples.ExcelExampleData;
 
 namespace FineUI.Core.Examples.RazorPages.Pages.GridExport
 {
-    public sealed partial class PrivacyModel : ExcelExampleModel
+    public sealed partial class PrivacyModel : ExcelExamplePageBase
     {
         public PrivacyModel() : base("OrderNo", "Phone", "Amount")
         {

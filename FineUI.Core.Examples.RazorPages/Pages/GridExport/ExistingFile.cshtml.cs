@@ -3,7 +3,7 @@ using static ExcelExportExamples.ExcelExampleData;
 
 namespace FineUI.Core.Examples.RazorPages.Pages.GridExport
 {
-    public sealed partial class ExistingFileModel : ExcelExampleModel
+    public sealed partial class ExistingFileModel : ExcelExamplePageBase
     {
         public ExistingFileModel() : base()
         {

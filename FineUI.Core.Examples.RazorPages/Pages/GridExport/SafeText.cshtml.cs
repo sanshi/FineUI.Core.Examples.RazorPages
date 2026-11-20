@@ -6,7 +6,7 @@ using static ExcelExportExamples.ExcelExampleData;
 
 namespace FineUI.Core.Examples.RazorPages.Pages.GridExport
 {
-    public sealed partial class SafeTextModel : ExcelExampleModel
+    public sealed partial class SafeTextModel : ExcelExamplePageBase
     {
         public SafeTextModel() : base("Note", "Department")
         {

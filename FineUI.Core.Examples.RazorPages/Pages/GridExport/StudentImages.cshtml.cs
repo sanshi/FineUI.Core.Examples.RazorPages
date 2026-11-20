@@ -9,7 +9,7 @@ using static ExcelExportExamples.ExcelExampleData;
 
 namespace FineUI.Core.Examples.RazorPages.Pages.GridExport
 {
-    public sealed class StudentImagesModel : ExcelExampleModel
+    public sealed class StudentImagesModel : ExcelExamplePageBase
     {
         public StudentImagesModel() : base("Number", "Name", "Gender", "EntranceYear", "AtSchool", "Major", "Group", "LogTime")
         {

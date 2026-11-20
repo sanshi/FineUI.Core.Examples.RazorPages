@@ -6,7 +6,7 @@ using static ExcelExportExamples.ExcelExampleData;
 
 namespace FineUI.Core.Examples.RazorPages.Pages.GridExport
 {
-    public sealed partial class ValueConversionModel : ExcelExampleModel
+    public sealed partial class ValueConversionModel : ExcelExamplePageBase
     {
         public ValueConversionModel() : base("Status", "Approved", "ApprovalText")
         {

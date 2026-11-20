@@ -6,7 +6,7 @@ using static ExcelExportExamples.ExcelExampleData;
 
 namespace FineUI.Core.Examples.RazorPages.Pages.GridExport
 {
-    public sealed partial class ImagesModel : ExcelExampleModel
+    public sealed partial class ImagesModel : ExcelExamplePageBase
     {
         public ImagesModel() : base("OrderNo", "Picture")
         {

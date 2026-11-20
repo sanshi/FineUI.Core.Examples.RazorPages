@@ -6,7 +6,7 @@ using static ExcelExportExamples.ExcelExampleData;
 
 namespace FineUI.Core.Examples.RazorPages.Pages.GridExport
 {
-    public sealed partial class GroupHeadersModel : ExcelExampleModel
+    public sealed partial class GroupHeadersModel : ExcelExamplePageBase
     {
         public GroupHeadersModel() : base("OrderNo", "Chinese", "Math", "Total")
         {

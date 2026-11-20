@@ -6,7 +6,7 @@ using static ExcelExportExamples.ExcelExampleData;
 
 namespace FineUI.Core.Examples.RazorPages.Pages.GridExport
 {
-    public sealed partial class BasicClosedXmlModel : ExcelExampleModel
+    public sealed partial class BasicClosedXmlModel : ExcelExamplePageBase
     {
         public BasicClosedXmlModel() : base("OrderNo", "CustomerName", "Amount", "CreatedAt")
         {
