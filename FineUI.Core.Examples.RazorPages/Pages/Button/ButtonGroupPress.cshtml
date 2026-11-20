@@ -67,46 +67,40 @@
 
 @section script {
     <script>
-        // 请求发送前读取当前值；取消确认或发送前检查未通过时不读取。
-        function getCurrentControlPressedInfoPostbackValue() {
-            return getPressedInfo(this);
-        }
-
-    </script>
+// 请求发送前读取当前值；取消确认或发送前检查未通过时不读取。
+function getCurrentControlPressedInfoPostbackValue() {
+    return getPressedInfo(this);
+}
+</script>
 
 
     <script>
+// 获取按钮分组按下状态的信息
+function getPressedInfo(btngroup) {
+    var result = {
+        id: btngroup.id,
+        pressed: []
+    };
 
-        // 获取按钮分组按下状态的信息
-        function getPressedInfo(btngroup) {
-            var result = {
-                id: btngroup.id,
-                pressed: []
-            };
-
-            $.each(btngroup.items, function (index, btn) {
-                if (btn.isPressed()) {
-                    // 按下按钮的显示文本
-                    result.pressed.push(btn.getText());
-                }
-            });
-
-            return F.toJSON(result);
+    (btngroup.items || []).forEach(function (btn, index) {
+        if (btn.isPressed()) {
+            // 按下按钮的显示文本
+            result.pressed.push(btn.getText());
         }
+    });
 
+    return F.toJSON(result);
+}
 
-        function onButtonGroup3PressChange(event) {
-            F.doPostBack({
-                url: '@Url.Handler("ButtonGroup_PressChanged")',
-                params: {
-                    pressedInfo: getPressedInfo(this)
-                }
-            });
+function onButtonGroup3PressChange(event) {
+    F.doPostBack({
+        url: '@Url.Handler("ButtonGroup_PressChanged")',
+        params: {
+            pressedInfo: getPressedInfo(this)
         }
-
-
-
-    </script>
+    });
+}
+</script>
 
 }
 @section exampleDescription {

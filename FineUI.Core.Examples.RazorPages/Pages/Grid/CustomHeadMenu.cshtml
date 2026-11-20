@@ -77,77 +77,73 @@
 
 @section script {
     <script>
-        // 请求发送前读取当前值；取消确认或发送前检查未通过时不读取。
-        function getCurrentControlMenuStatusPostbackValue() {
-            return getMenuStatus();
-        }
-
-    </script>
+// 请求发送前读取当前值；取消确认或发送前检查未通过时不读取。
+function getCurrentControlMenuStatusPostbackValue() {
+    return getMenuStatus();
+}
+</script>
 
 
     <script src="~/res/js/grid.js"></script>
 
     <script>
+function getMenuStatus() {
+    return F.toJSON({
+        menu1: getMenuCheckBoxChecked('menu1'),
+        menu2: getMenuCheckBoxChecked('menu2')
+    });
+}
 
-        function getMenuStatus() {
-            return F.toJSON({
-                menu1: getMenuCheckBoxChecked('menu1'),
-                menu2: getMenuCheckBoxChecked('menu2')
-            });
+function getMenuCheckBoxChecked(type) {
+    var result;
+    var menuCmp = type === 'menu1' ? F.ui.Menu1 : F.ui.Menu2;
+    (menuCmp.items || []).forEach(function (item, index) {
+        if (item.isChecked()) {
+            result = item.getText();
         }
+    });
 
-        function getMenuCheckBoxChecked(type) {
-            var result;
-            var menuCmp = type === 'menu1' ? F.ui.Menu1 : F.ui.Menu2;
-            $.each(menuCmp.items, function (index, item) {
-                if (item.isChecked()) {
-                    result = item.getText();
-                }
-            });
+    return result;
+}
 
-            return result;
+function checkGridColheaderStyle(event) {
+    var grid1El = F.ui.Grid1.el;
+    var colheaderEntranceYearEl = grid1El.find('.f-grid-colheader-EntranceYear');
+    var colheaderAtSchoolEl = grid1El.find('.f-grid-colheader-AtSchool');
+
+    var btnSelectAll = F.ui.btnSelectAll;
+    var btnEntranceYearAll = F.ui.btnEntranceYearAll;
+
+    if (btnSelectAll.isChecked()) {
+        colheaderAtSchoolEl.removeClass('custom-filtered');
+    } else {
+        colheaderAtSchoolEl.addClass('custom-filtered');
+    }
+
+    if (btnEntranceYearAll.isChecked()) {
+        colheaderEntranceYearEl.removeClass('custom-filtered');
+    } else {
+        colheaderEntranceYearEl.addClass('custom-filtered');
+    }
+}
+
+function onGridDataLoad(event) {
+    checkGridColheaderStyle();
+}
+
+F.ready(function () {
+
+    F.ui.Grid1.el.on('click', '.f-grid-colheader .custom-filter', function (event) {
+        var colHeaderEl = $(this).parents('.f-grid-colheader');
+        if (colHeaderEl.hasClass('f-grid-colheader-AtSchool')) {
+            F.ui.Menu1.show();
+        } else if (colHeaderEl.hasClass('f-grid-colheader-EntranceYear')) {
+            F.ui.Menu2.show();
         }
+    });
 
-        function checkGridColheaderStyle(event) {
-            var grid1El = F.ui.Grid1.el;
-            var colheaderEntranceYearEl = grid1El.find('.f-grid-colheader-EntranceYear');
-            var colheaderAtSchoolEl = grid1El.find('.f-grid-colheader-AtSchool');
-
-            var btnSelectAll = F.ui.btnSelectAll;
-            var btnEntranceYearAll = F.ui.btnEntranceYearAll;
-
-
-            if (btnSelectAll.isChecked()) {
-                colheaderAtSchoolEl.removeClass('custom-filtered');
-            } else {
-                colheaderAtSchoolEl.addClass('custom-filtered');
-            }
-
-            if (btnEntranceYearAll.isChecked()) {
-                colheaderEntranceYearEl.removeClass('custom-filtered');
-            } else {
-                colheaderEntranceYearEl.addClass('custom-filtered');
-            }
-        }
-
-        function onGridDataLoad(event) {
-            checkGridColheaderStyle();
-        }
-
-        F.ready(function () {
-
-            F.ui.Grid1.el.on('click', '.f-grid-colheader .custom-filter', function (event) {
-                var colHeaderEl = $(this).parents('.f-grid-colheader');
-                if (colHeaderEl.hasClass('f-grid-colheader-AtSchool')) {
-                    F.ui.Menu1.show();
-                } else if (colHeaderEl.hasClass('f-grid-colheader-EntranceYear')) {
-                    F.ui.Menu2.show();
-                }
-            });
-
-        });
-
-    </script>
+});
+</script>
 }
 @section exampleDescription {
     <section aria-label="页面描述">

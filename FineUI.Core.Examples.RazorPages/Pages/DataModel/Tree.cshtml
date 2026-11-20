@@ -43,32 +43,30 @@
 
 @section script {
     <script>
-        // 请求发送前读取当前值；取消确认或发送前检查未通过时不读取。
-        function getCurrentControlCheckedNodesPostbackValue() {
-            return getCheckedNodes();
-        }
-
-    </script>
+// 请求发送前读取当前值；取消确认或发送前检查未通过时不读取。
+function getCurrentControlCheckedNodesPostbackValue() {
+    return getCheckedNodes();
+}
+</script>
 
 
     <script>
-        function getCheckedNodes() {
-            var result = [];
+function getCheckedNodes() {
+    var result = [];
 
-            var checkedNodes = F.ui.Tree1.getCheckedNodes(true);
-            if (checkedNodes.length) {
-                $.each(checkedNodes, function (index, node) {
-                    result.push({
-                        NodeId: node.id,
-                        NodeText: node.text
-                    });
-                });
-            }
+    var checkedNodes = F.ui.Tree1.getCheckedNodes(true);
+    if (checkedNodes.length) {
+        (checkedNodes || []).forEach(function (node, index) {
+            result.push({
+                NodeId: node.id,
+                NodeText: node.text
+            });
+        });
+    }
 
-            return F.toJSON(result);
-        }
-
-    </script>
+    return F.toJSON(result);
+}
+</script>
 
 }
 

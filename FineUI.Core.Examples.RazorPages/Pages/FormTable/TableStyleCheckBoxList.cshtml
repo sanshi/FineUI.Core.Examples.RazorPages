@@ -78,48 +78,44 @@
 
 @section script {
     <script>
-        // 请求发送前读取当前值；取消确认或发送前检查未通过时不读取。
-        function getCurrentControlSelectedPostbackValue() {
-            return getCheckBoxList1Selected();
-        }
+// 请求发送前读取当前值；取消确认或发送前检查未通过时不读取。
+function getCurrentControlSelectedPostbackValue() {
+    return getCheckBoxList1Selected();
+}
 
-        function getCurrentControlSelectedPostbackValue2() {
-            return this.getValue();
-        }
-
-    </script>
+function getCurrentControlSelectedPostbackValue2() {
+    return this.getValue();
+}
+</script>
 
     <script type="text/javascript">
+function onAlertSelectedValueClick(event) {
+    var list1 = F.ui.CheckBoxList1;
 
-        function onAlertSelectedValueClick(event) {
-            var list1 = F.ui.CheckBoxList1;
+    var selectedValues = list1.getValue();
+    if (selectedValues.length) {
+        top.F.alert("列表一的选中项：" + selectedValues.join(','));
+    } else {
+        top.F.alert("列表一没有选中项！");
+    }
+}
 
-            var selectedValues = list1.getValue();
-            if (selectedValues.length) {
-                top.F.alert("列表一的选中项：" + selectedValues.join(','));
-            } else {
-                top.F.alert("列表一没有选中项！");
-            }
-        }
+function getCheckBoxList1Selected() {
+    var list = F.ui.CheckBoxList1;
 
-
-        function getCheckBoxList1Selected() {
-            var list = F.ui.CheckBoxList1;
-
-            var result = [];
-            $.each(list.items, function (index, item) {
-                if (item.isChecked()) {
-                    result.push({
-                        'label': item.getInputLabel(),
-                        'value': item.getInputValue()
-                    });
-                }
+    var result = [];
+    (list.items || []).forEach(function (item, index) {
+        if (item.isChecked()) {
+            result.push({
+                'label': item.getInputLabel(),
+                'value': item.getInputValue()
             });
-
-            return F.toJSON(result);
         }
+    });
 
-    </script>
+    return F.toJSON(result);
+}
+</script>
 }
 
 @section exampleDescription {

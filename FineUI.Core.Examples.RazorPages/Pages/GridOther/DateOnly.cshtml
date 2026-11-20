@@ -30,37 +30,35 @@
 
 @section script {
     <script>
-        // 请求发送前读取当前值；取消确认或发送前检查未通过时不读取。
-        function getCurrentControlSelectedPostbackValue() {
-            return getGridSelectedRows();
-        }
-
-    </script>
+// 请求发送前读取当前值；取消确认或发送前检查未通过时不读取。
+function getCurrentControlSelectedPostbackValue() {
+    return getGridSelectedRows();
+}
+</script>
 
 
     <script src="~/res/js/grid.js"></script>
 
     <script>
+function getGridSelectedRows() {
+    var result = [],
+        grid = F.ui.Grid1;
 
-        function getGridSelectedRows() {
-            var result = [], grid = F.ui.Grid1;
+    (grid.getSelectedRows(true) || []).forEach(function (item, index) {
+        var itemArr = [];
+        itemArr.push(item.id);
+        itemArr.push(item.text);
+        itemArr.push(item.values.Gender);
+        itemArr.push(item.values.Major);
+        itemArr.push(item.values.DateOnly1);
+        itemArr.push(item.values.TimeOnly1);
 
-            $.each(grid.getSelectedRows(true), function (index, item) {
-                var itemArr = [];
-                itemArr.push(item.id);
-                itemArr.push(item.text);
-                itemArr.push(item.values.Gender);
-                itemArr.push(item.values.Major);
-                itemArr.push(item.values.DateOnly1);
-                itemArr.push(item.values.TimeOnly1);
+        result.push(itemArr);
+    });
 
-                result.push(itemArr);
-            });
-
-            return F.toJSON(result);
-        }
-
-    </script>
+    return F.toJSON(result);
+}
+</script>
 
 }
 @section exampleDescription {

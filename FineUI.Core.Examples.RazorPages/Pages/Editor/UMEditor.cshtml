@@ -6,6 +6,12 @@
 }
 
 
+@section head {
+
+    @* 第三方插件需要完整 jQuery，在 FineUI 运行时之前加载，保证控件元素也使用同一份库。 *@
+    <script src="~/res/third-party/jquery/jquery.min.js"></script>
+}
+
 @section body {
 
     <f:SimpleForm ID="SimpleForm1" IsFluid="true" BodyPadding="10" LabelAlign="Top" EnableCollapse="false" Title="表单">
@@ -32,25 +38,22 @@
 
 @section script {
     <script>
-        // 请求发送前读取当前值；取消确认或发送前检查未通过时不读取。
-        function getHtmlEditor1TextPostbackValue() {
-            return F.ui.HtmlEditor1.getValue();
-        }
-
-    </script>
+// 请求发送前读取当前值；取消确认或发送前检查未通过时不读取。
+function getHtmlEditor1TextPostbackValue() {
+    return F.ui.HtmlEditor1.getValue();
+}
+</script>
 
 
     <script type="text/javascript">
+function onSetReadonlyClick(event) {
+    F.ui.HtmlEditor1.setReadonly(true);
+}
 
-        function onSetReadonlyClick(event) {
-            F.ui.HtmlEditor1.setReadonly(true);
-        }
-
-        function onCancelReadonlyClick(event) {
-            F.ui.HtmlEditor1.setReadonly(false);
-        }
-
-    </script>
+function onCancelReadonlyClick(event) {
+    F.ui.HtmlEditor1.setReadonly(false);
+}
+</script>
 }
 
 @section exampleDescription {

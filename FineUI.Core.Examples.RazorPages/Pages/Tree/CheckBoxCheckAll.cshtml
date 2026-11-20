@@ -45,48 +45,45 @@
 
 @section script {
     <script>
-        // 请求发送前读取当前值；取消确认或发送前检查未通过时不读取。
-        function getCurrentControlCheckedNodesPostbackValue() {
-            return getCheckedNodes();
-        }
-
-    </script>
+// 请求发送前读取当前值；取消确认或发送前检查未通过时不读取。
+function getCurrentControlCheckedNodesPostbackValue() {
+    return getCheckedNodes();
+}
+</script>
 
 
     <script>
-
-        function onTreeNodeCheck(event, nodeId, checked) {
-            var me = this;
-            F.noEvent(function () {
-                if (checked) {
-                    me.checkNode(nodeId, {
-                        deep: true, // 是否递归调用子节点
-                    });
-                } else {
-                    me.uncheckNode(nodeId, {
-                        deep: true, // 是否递归调用子节点
-                    });
-                }
+function onTreeNodeCheck(event, nodeId, checked) {
+    var me = this;
+    F.noEvent(function () {
+        if (checked) {
+            me.checkNode(nodeId, {
+                deep: true, // 是否递归调用子节点
+            });
+        } else {
+            me.uncheckNode(nodeId, {
+                deep: true, // 是否递归调用子节点
             });
         }
+    });
+}
 
-        function getCheckedNodes() {
-            var result = [];
+function getCheckedNodes() {
+    var result = [];
 
-            var checkedNodes = F.ui.Tree1.getCheckedNodes(true);
-            if (checkedNodes.length) {
-                $.each(checkedNodes, function (index, node) {
-                    result.push({
-                        id: node.id,
-                        text: node.text
-                    });
-                });
-            }
+    var checkedNodes = F.ui.Tree1.getCheckedNodes(true);
+    if (checkedNodes.length) {
+        (checkedNodes || []).forEach(function (node, index) {
+            result.push({
+                id: node.id,
+                text: node.text
+            });
+        });
+    }
 
-            return F.toJSON(result);
-        }
-
-    </script>
+    return F.toJSON(result);
+}
+</script>
 
 }
 @section exampleDescription {

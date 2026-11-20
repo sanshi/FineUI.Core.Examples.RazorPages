@@ -37,47 +37,46 @@
 
 @section script {
     <script>
-        // 请求发送前读取当前值；取消确认或发送前检查未通过时不读取。
-        function getCurrentControlCheckedRowsPostbackValue() {
-            return getCheckedRows();
-        }
-
-    </script>
+// 请求发送前读取当前值；取消确认或发送前检查未通过时不读取。
+function getCurrentControlCheckedRowsPostbackValue() {
+    return getCheckedRows();
+}
+</script>
 
 
     <script src="~/res/js/grid.js"></script>
 
     <script>
-        function getCheckedRows() {
-            var result = [];
+function getCheckedRows() {
+    var result = [];
 
-            var checkedRows = F.ui.Grid1.getCheckedRows(true);
-            if (checkedRows.length) {
-                $.each(checkedRows, function (index, row) {
-                    result.push({
-                        id: row.id,
-                        text: row.text
-                    });
-                });
-            }
+    var checkedRows = F.ui.Grid1.getCheckedRows(true);
+    if (checkedRows.length) {
+        (checkedRows || []).forEach(function (row, index) {
+            result.push({
+                id: row.id,
+                text: row.text
+            });
+        });
+    }
 
-            return F.toJSON(result);
-        }
+    return F.toJSON(result);
+}
 
-        function onGrid1RowDataBound(rowData) {
-            var rowId = rowData.id;
+function onGrid1RowDataBound(rowData) {
+    var rowId = rowData.id;
 
-            // 展开：common
-            if (rowId == "200") {
-                rowData.expanded = true;
-            }
+    // 展开：common
+    if (rowId == "200") {
+        rowData.expanded = true;
+    }
 
-            // 选中：common, menu.xml
-            if (rowId == "200" || rowId == "201") {
-                rowData.checked = true;
-            }
-        }
-    </script>
+    // 选中：common, menu.xml
+    if (rowId == "200" || rowId == "201") {
+        rowData.checked = true;
+    }
+}
+</script>
 
 }
 @section exampleDescription {

@@ -65,50 +65,46 @@
 
 @section script {
     <script>
-        // 请求发送前读取当前值；取消确认或发送前检查未通过时不读取。
-        function getCurrentControlSelectedPostbackValue() {
-            return getRadioButtonList1Selected();
-        }
+// 请求发送前读取当前值；取消确认或发送前检查未通过时不读取。
+function getCurrentControlSelectedPostbackValue() {
+    return getRadioButtonList1Selected();
+}
 
-        function getCurrentControlSelectedPostbackValue2() {
-            return this.getValue();
-        }
-
-    </script>
+function getCurrentControlSelectedPostbackValue2() {
+    return this.getValue();
+}
+</script>
 
     <script type="text/javascript">
+function onAlertSelectedValueClick(event) {
+    var list1 = F.ui.RadioButtonList1;
 
-        function onAlertSelectedValueClick(event) {
-            var list1 = F.ui.RadioButtonList1;
+    var checkedValue = list1.getValue();
+    if (checkedValue) {
+        top.F.alert("列表一的选中项：" + checkedValue);
+    } else {
+        top.F.alert("列表一没有选中项！");
+    }
+}
 
-            var checkedValue = list1.getValue();
-            if (checkedValue) {
-                top.F.alert("列表一的选中项：" + checkedValue);
-            } else {
-                top.F.alert("列表一没有选中项！");
-            }
+function getRadioButtonList1Selected() {
+    var list = F.ui.RadioButtonList1;
+
+    var result = {};
+    (list.items || []).some(function (item, index) {
+        if (item.isChecked()) {
+            result = {
+                'label': item.getInputLabel(),
+                'value': item.getInputValue()
+            };
+
+            return true; // break
         }
+    });
 
-
-        function getRadioButtonList1Selected() {
-            var list = F.ui.RadioButtonList1;
-
-            var result = {};
-            $.each(list.items, function (index, item) {
-                if (item.isChecked()) {
-                    result = {
-                        'label': item.getInputLabel(),
-                        'value': item.getInputValue()
-                    };
-
-                    return false; // break
-                }
-            });
-
-            return F.toJSON(result);
-        }
-
-    </script>
+    return F.toJSON(result);
+}
+</script>
 }
 
 @section exampleDescription {

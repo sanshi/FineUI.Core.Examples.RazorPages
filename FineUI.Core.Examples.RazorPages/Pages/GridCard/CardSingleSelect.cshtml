@@ -46,58 +46,54 @@
 
 @section script {
     <script>
-        // 请求发送前读取当前值；取消确认或发送前检查未通过时不读取。
-        function getCurrentControlSelectedPostbackValue() {
-            return getGridSelectedRows();
-        }
-
-    </script>
+// 请求发送前读取当前值；取消确认或发送前检查未通过时不读取。
+function getCurrentControlSelectedPostbackValue() {
+    return getGridSelectedRows();
+}
+</script>
 
 
     <script src="~/res/js/grid.js"></script>
     <script src="~/res/js/gridcard.js"></script>
 
     <script>
+function getGridSelectedRows() {
+    var result = [],
+        grid = F.ui.Grid1;
 
-        function getGridSelectedRows() {
-            var result = [], grid = F.ui.Grid1;
+    (grid.getSelectedRows(true) || []).forEach(function (item, index) {
+        var itemArr = [];
+        itemArr.push(item.id);
+        itemArr.push(item.text);
+        itemArr.push(item.values.Gender);
+        itemArr.push(item.values.Major);
 
-            $.each(grid.getSelectedRows(true), function (index, item) {
-                var itemArr = [];
-                itemArr.push(item.id);
-                itemArr.push(item.text);
-                itemArr.push(item.values.Gender);
-                itemArr.push(item.values.Major);
+        result.push(itemArr);
+    });
 
-                result.push(itemArr);
-            });
+    return F.toJSON(result);
+}
 
-            return F.toJSON(result);
+function onButton3Click(event) {
+    var grid = F.ui.Grid1;
+    if (!grid.hasSelection()) {
+        F.alert('没有选中项！');
+        return;
+    }
+
+    // 触发后台事件
+    F.doPostBack({
+        url: '@Url.Handler("Button1_Click")',
+        params: {
+            'selected': getGridSelectedRows()
         }
+    });
+}
 
-
-        function onButton3Click(event) {
-            var grid = F.ui.Grid1;
-            if (!grid.hasSelection()) {
-                F.alert('没有选中项！');
-                return;
-            }
-
-
-            // 触发后台事件
-            F.doPostBack({
-                url: '@Url.Handler("Button1_Click")',
-                params: {
-                    'selected': getGridSelectedRows()
-                }
-            });
-        }
-
-        function onSelectRowsClick(event) {
-            F.ui.Grid1.selectRows([5]);
-        }
-
-    </script>
+function onSelectRowsClick(event) {
+    F.ui.Grid1.selectRows([5]);
+}
+</script>
 }
 
 @section exampleDescription {
