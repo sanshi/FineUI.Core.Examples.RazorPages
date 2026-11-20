@@ -25,7 +25,11 @@ namespace FineUI.Core.Examples.RazorPages.Pages.DropDownList
 
             if (!String.IsNullOrEmpty(DropDownList1_text))
             {
-                labResult.Text(String.Format("选中项文本：{0}<br/>选中项值：{1}", DropDownList1_text, String.Join(", ", DropDownList1)));
+                // 保留示例的换行，自定义标签按原文显示。例如“录入&copy;文本”仍显示 &copy;。
+                labResult.Text(String.Format(
+                    "选中项文本：{0}<br/>选中项值：{1}",
+                    HtmlEncode(DropDownList1_text),
+                    HtmlEncode(String.Join(", ", DropDownList1))));
             }
             else
             {
