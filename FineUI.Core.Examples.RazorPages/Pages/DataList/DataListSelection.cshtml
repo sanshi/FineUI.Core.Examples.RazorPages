@@ -43,6 +43,7 @@
             </f:Panel>
         </Items>
     </f:Panel>
+    <br />
     <f:Button ID="btnRead" Text="读取选择" CssClass="marginr" OnClick="@Url.Handler("btnRead_Click")" OnClickParameter1="@(Parameter.FromFunction("single", "getSingleSelection"))"
         OnClickParameter2="@(Parameter.FromFunction("multi", "getMultiSelection"))" OnClickParameter3="@(Parameter.FromFunction("keep", "getKeepSelection"))" />
     <f:Button ID="btnAssign" Text="后台赋值" CssClass="marginr" OnClick="@Url.Handler("btnAssign_Click")" />
