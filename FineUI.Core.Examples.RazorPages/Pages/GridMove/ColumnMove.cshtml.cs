@@ -36,9 +36,10 @@ namespace FineUI.Core.Examples.RazorPages.Pages.GridMove
         }
 
 
-        public IActionResult OnPostBtnClearData_Click()
+        public IActionResult OnPostBtnClearData_Click(string[] Grid1_fields)
         {
-            UIHelper.Grid("Grid1").DataSource(null);
+            // 清空行时保留字段清单，例如下一次重新绑定仍按 Name 和 EntranceYear 填充单元格。
+            UIHelper.Grid("Grid1").DataSource(dataSource: null, fields: Grid1_fields);
 
             return UIHelper.Result();
         }
