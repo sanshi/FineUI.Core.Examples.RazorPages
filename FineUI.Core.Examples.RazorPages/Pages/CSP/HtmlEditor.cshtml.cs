@@ -8,7 +8,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace FineUI.Core.Examples.RazorPages.Pages.CSP
 {
-    public class HtmlEditorModel : ThirdPartyEditorPageBase
+    public class HtmlEditorModel : PageBase
     {
         public void OnGet()
         {

@@ -10,7 +10,7 @@ using Newtonsoft.Json.Linq;
 
 namespace FineUI.Core.Examples.RazorPages.Pages.GridOther
 {
-    public class NewTabHideUpdateWindowModel : ThirdPartyEditorPageBase
+    public class NewTabHideUpdateWindowModel : PageBase
     {
         public void OnGet()
         {

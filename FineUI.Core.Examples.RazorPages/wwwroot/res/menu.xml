@@ -2515,7 +2515,7 @@
 		<TreeNode Text="内容安全策略（CSP）">
 			<TreeNode Text="按钮（严格 CSP）" NavigateUrl="~/CSP/Button">
 			</TreeNode>
-			<TreeNode Text="富文本编辑器（CSP 兼容例外）" NavigateUrl="~/CSP/HtmlEditor">
+			<TreeNode Text="内置富文本编辑器（严格 CSP）" NavigateUrl="~/CSP/HtmlEditor">
 			</TreeNode>
 			<TreeNode Text="表格（外部脚本来源）" NavigateUrl="~/CSP/Grid">
 			</TreeNode>
