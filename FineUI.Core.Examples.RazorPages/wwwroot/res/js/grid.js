@@ -8,6 +8,13 @@
 // 多语言支持
 window._R = F.getResource;
 
+// 编辑窗体关闭时，回调先回到打开窗体的表格页，再由首页关闭该页签。
+function closeOwnerTab() {
+    if (typeof parent.removeActiveTab === 'function') {
+        parent.removeActiveTab();
+    }
+}
+
 // 初始化多语言资源
 F.setResources({
     "Male": "男",

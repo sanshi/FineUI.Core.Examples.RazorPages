@@ -1,9 +1,4 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace FineUI.Core.Examples.RazorPages.Pages.Block
 {
@@ -11,11 +6,24 @@ namespace FineUI.Core.Examples.RazorPages.Pages.Block
     {
         public void OnGet()
         {
-
         }
 
+        public IActionResult OnPostBtnSubmitForm1_Click()
+        {
+            ShowNotify("表单 1 验证并提交成功！");
+            return UIHelper.Result();
+        }
 
-        
-        
+        public IActionResult OnPostBtnSubmitForm2_Click()
+        {
+            ShowNotify("表单 2 验证并提交成功！");
+            return UIHelper.Result();
+        }
+
+        public IActionResult OnPostBtnSubmitForm3_Click()
+        {
+            ShowNotify("表单 3 验证并提交成功！");
+            return UIHelper.Result();
+        }
     }
 }
