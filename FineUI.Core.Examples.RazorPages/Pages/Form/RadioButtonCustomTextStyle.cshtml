@@ -69,7 +69,7 @@
         }
 
         function getCurrentControlCheckedRadioPostbackValue() {
-            return $('[name=MyRadioGroup1]:checked').val();
+            return document.querySelector('[name=MyRadioGroup1]:checked')?.value;
         }
 
         function getCurrentControlCheckedRadioPostbackValue2() {

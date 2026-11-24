@@ -63,7 +63,7 @@
 
         var selectedRows = grid1.getSelectedRows(true);
 
-        var selectedRowTexts = $.map(selectedRows, function (item, index) {
+        var selectedRowTexts = selectedRows.map(function (item, index) {
             return item.text;
         }).join(',');
 
@@ -102,7 +102,7 @@
             var grid1 = F.ui.Grid1;
             grid1.el.on('click', 'a.opennewtab', function (event) {
                 event.preventDefault();
-                var rowData = grid1.getRowData($(this).closest('.f-grid-row'));
+                var rowData = grid1.getRowData(this);
 
                 openNewTab(rowData.id, rowData.text);
             });

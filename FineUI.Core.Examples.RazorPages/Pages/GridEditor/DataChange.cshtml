@@ -136,8 +136,8 @@
                 // 删除链接是按钮型占位地址，先取消默认导航，避免改写页面 hash。
                 event.preventDefault();
 
-                var cnode = $(this);
-                var rowData = grid1.getRowData(cnode.closest('.f-grid-row'));
+                var cnode = this;
+                var rowData = grid1.getRowData(cnode?.closest('.f-grid-row'));
 
                 F.confirm({
                     message: '删除选中行？',

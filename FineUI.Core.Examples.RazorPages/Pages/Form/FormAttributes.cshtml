@@ -92,9 +92,13 @@
 
         F.ready(function () {
             // 省名作为数据读取，点击地图不会触发字符串执行或改变页面地址。
-            $('#ChinaMap').on('click', 'area[data-province]', function (event) {
+            document.getElementById('ChinaMap').addEventListener('click', function (event) {
+                const item = event.target.closest('area[data-province]');
+                if (!item || !this.contains(item)) {
+                    return;
+                }
                 event.preventDefault();
-                select($(this).attr('data-province'));
+                select(item.dataset.province);
             });
         });
 

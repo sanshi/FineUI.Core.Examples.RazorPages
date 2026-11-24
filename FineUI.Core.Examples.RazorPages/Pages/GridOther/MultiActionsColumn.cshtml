@@ -78,7 +78,7 @@
             var grid = this;
 
             grid.bodyEl.find('.f-grid-cell-Actions .btncontainer').each(function () {
-                var btncontainer = $(this);
+                var btncontainer = this;
                 F.create({
                     type: 'Button',
                     renderTo: btncontainer,
@@ -98,8 +98,8 @@
 
             grid.el.on('click', '.f-grid-cell-Actions .action.editit', function (event) {
                 event.preventDefault();
-                var targetEl = $(this);
-                var rowEl = targetEl.closest('.f-grid-row');
+                var targetEl = this;
+                var rowEl = targetEl?.closest('.f-grid-row');
                 var rowData = grid.getRowData(rowEl);
                 var rowId = rowData.id;
                 var rowText = rowData.text;
@@ -113,8 +113,8 @@
 
             grid.el.on('click', '.f-grid-cell-Actions .action.deleteit', function (event) {
                 event.preventDefault();
-                var targetEl = $(this);
-                var rowEl = targetEl.closest('.f-grid-row');
+                var targetEl = this;
+                var rowEl = targetEl?.closest('.f-grid-row');
                 var rowData = grid.getRowData(rowEl);
 
                 F.confirm({
@@ -126,7 +126,7 @@
                         F.doPostBack({
                             url: '@Url.Handler("Grid1_CustomDelete")',
                             params: {
-                                rowIndex: rowEl.index(),
+                                rowIndex: Array.from(rowEl.parentElement.children).indexOf(rowEl),
                                 rowId: rowData.id,
                                 rowText: rowData.text
                             }
@@ -141,15 +141,15 @@
 
             grid.el.on('click', '.f-grid-cell-Actions .action.btncontainer', function (event) {
                 event.preventDefault();
-                var targetEl = $(this);
-                var rowEl = targetEl.closest('.f-grid-row');
+                var targetEl = this;
+                var rowEl = targetEl?.closest('.f-grid-row');
                 var rowData = grid.getRowData(rowEl);
 
                 // 触发后台事件
                 F.doPostBack({
                     url: '@Url.Handler("Grid1_CustomEdit")',
                     params: {
-                        rowIndex: rowEl.index(),
+                        rowIndex: Array.from(rowEl.parentElement.children).indexOf(rowEl),
                         rowId: rowData.id,
                         rowText: rowData.text
                     }

@@ -52,8 +52,8 @@
 
             grid1.el.on('click', '.f-grid-cell-Actions .action.editit', function (event) {
                 event.preventDefault();
-                var targetEl = $(this);
-                var rowEl = targetEl.closest('.f-grid-row');
+                var targetEl = this;
+                var rowEl = targetEl?.closest('.f-grid-row');
                 var rowData = grid1.getRowData(rowEl);
 
                 // 触发后台事件
@@ -61,7 +61,7 @@
                     url: '@Url.Handler("Grid1_CustomEvent")',
                     params: {
                         eventType: 'edit',
-                        rowIndex: rowEl.index(),
+                        rowIndex: Array.from(rowEl.parentElement.children).indexOf(rowEl),
                         rowId: rowData.id,
                         rowText: rowData.text
                     }
@@ -71,8 +71,8 @@
 
             grid1.el.on('click', '.f-grid-cell-Actions .action.deleteit', function (event) {
                 event.preventDefault();
-                var targetEl = $(this);
-                var rowEl = targetEl.closest('.f-grid-row');
+                var targetEl = this;
+                var rowEl = targetEl?.closest('.f-grid-row');
                 var rowData = grid1.getRowData(rowEl);
 
                 F.confirm({
@@ -85,7 +85,7 @@
                             url: '@Url.Handler("Grid1_CustomEvent")',
                             params: {
                                 eventType: 'delete',
-                                rowIndex: rowEl.index(),
+                                rowIndex: Array.from(rowEl.parentElement.children).indexOf(rowEl),
                                 rowId: rowData.id,
                                 rowText: rowData.text
                             }

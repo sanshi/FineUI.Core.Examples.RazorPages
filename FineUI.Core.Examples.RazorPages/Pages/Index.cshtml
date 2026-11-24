@@ -361,15 +361,21 @@
     <script>
         F.ready(function () {
             // 面包屑工具使用普通点击事件，严格 CSP 下不执行链接中的脚本。
-            $('.breadcrumb-icons').on('click', 'a[data-tool-action]', function (event) {
-                event.preventDefault();
-                var action = $(this).attr('data-tool-action');
-                var handlers = {
-                    onToolSourceCodeClick: onToolSourceCodeClick,
-                    onToolRefreshClick: onToolRefreshClick,
-                    onToolNewWindowClick: onToolNewWindowClick
-                };
-                handlers[action](event);
+            document.querySelectorAll('.breadcrumb-icons').forEach(element => {
+                element.addEventListener('click', function (event) {
+                    const item = event.target.closest('a[data-tool-action]');
+                    if (!item || !this.contains(item)) {
+                        return;
+                    }
+                    event.preventDefault();
+                    var action = item?.getAttribute('data-tool-action');
+                    var handlers = {
+                        onToolSourceCodeClick: onToolSourceCodeClick,
+                        onToolRefreshClick: onToolRefreshClick,
+                        onToolNewWindowClick: onToolNewWindowClick
+                    };
+                    handlers[action](event);
+                });
             });
         });
     </script>

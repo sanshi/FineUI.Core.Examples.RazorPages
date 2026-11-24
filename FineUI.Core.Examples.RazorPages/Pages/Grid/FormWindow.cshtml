@@ -79,8 +79,15 @@
         // 行内的编辑图标：表格的命令列只在 RazorForms 开发模式下由服务端渲染，
         // RazorPages 这一栈改用渲染函数画图标 + 在表格元素上做事件委托
         function renderEditAction(value, params) {
-            return $('<a>').addClass('action-btn edit').attr('href', '#')
-                .append($('<img>').addClass('f-grid-cell-icon').attr('src', F.resolveUrl('/res/icon/pencil.png')).attr('alt', 'Edit'));
+            const link = document.createElement('a');
+            link.className = 'action-btn edit';
+            link.href = '#';
+            const image = document.createElement('img');
+            image.className = 'f-grid-cell-icon';
+            image.src = F.resolveUrl('/res/icon/pencil.png');
+            image.alt = 'Edit';
+            link.append(image);
+            return link;
         }
 
 
@@ -172,7 +179,7 @@
                 // 按钮型链接的默认行为必须在任何提前返回之前同步取消
                 event.preventDefault();
 
-                var rowData = grid1.getRowData($(this).closest('.f-grid-row'));
+                var rowData = grid1.getRowData(this);
 
                 showEditWindow(rowData.id);
             });
@@ -183,7 +190,7 @@
                 // 删除链接是按钮型占位地址，先取消默认导航，避免改写页面 hash。
                 event.preventDefault();
 
-                var rowData = grid1.getRowData($(this).closest('.f-grid-row'));
+                var rowData = grid1.getRowData(this);
 
                 F.confirm({
                     message: '删除选中行？',

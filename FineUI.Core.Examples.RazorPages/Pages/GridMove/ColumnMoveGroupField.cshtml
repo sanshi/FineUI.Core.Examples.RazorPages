@@ -110,7 +110,7 @@ private void ApplyOrders(Grid grid1, JArray savedColumns)
             var grid = this;
 
             function getColumnIds(columns) {
-                return $.map(columns, function (item, index) {
+                return columns.map(function (item, index) {
                     var itemObj = {
                         columnId: item.columnId
                     };

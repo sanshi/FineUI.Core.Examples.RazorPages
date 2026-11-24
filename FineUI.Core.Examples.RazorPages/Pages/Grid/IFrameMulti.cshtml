@@ -71,12 +71,12 @@
         var selectedRows = grid.getSelectedRows(true);
 
         // DataIDField
-        var selectedRowIds = $.map(selectedRows, function (item, index) {
+        var selectedRowIds = selectedRows.map(function (item, index) {
             return item.id;
         }).join(',');
 
         // DataTextField
-        var selectedRowTexts = $.map(selectedRows, function (item, index) {
+        var selectedRowTexts = selectedRows.map(function (item, index) {
             return item.text;
         }).join(',');
 
@@ -91,7 +91,7 @@
         // 点击表格行中的编辑按钮
         grid.el.on('click', 'a.mywindowfield', function (event) {
             event.preventDefault();
-            var rowEl = $(this).closest('.f-grid-row');
+            var rowEl = this?.closest('.f-grid-row');
             var rowData = grid.getRowData(rowEl);
 
             openWindow(rowData.id, rowData.text);
