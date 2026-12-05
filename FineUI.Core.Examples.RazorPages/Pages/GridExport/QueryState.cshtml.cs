@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using ExcelExportExamples;
@@ -7,15 +8,19 @@ using static ExcelExportExamples.ExcelExampleData;
 
 namespace FineUI.Core.Examples.RazorPages.Pages.GridExport
 {
-    public sealed partial class RowDoubleClickModel : ExcelExamplePageBase
+    public sealed partial class QueryStateModel : ExcelExamplePageBase
     {
-        public RowDoubleClickModel() : base("OrderNo", "CustomerName", "Amount")
+        public QueryStateModel() : base("OrderNo", "CustomerName", "Amount", "Status")
         {
         }
 
+        public override string Customer => Request.Query["customer"] == "C002" ? "C002" : "C001";
+
+        public override string Sort => "amount";
+
         public async Task<IActionResult> OnPostDownloadAsync([FromForm] DemoRequest request)
         {
-            if (request.Validate(ModelState, "row") is { } error)
+            if (request.Validate(ModelState, "all") is { } error)
             {
                 return error;
             }
@@ -25,20 +30,14 @@ namespace FineUI.Core.Examples.RazorPages.Pages.GridExport
                 OrderNoColumn(),
                 CustomerColumn(),
                 AmountColumn(),
-                DateColumn()
+                ExcelColumn<DemoOrder>.Text("Status", "状态", row => row.Status)
             });
             if (!profile.TryResolve(request.ColumnIds, out var plan, out var message))
             {
                 return DemoRequest.Error(message);
             }
 
-            // 用提交的行 ID 在当前客户的记录中查找，其他客户的行不会被导出。
-            DemoOrder row = ReadOrders(request.Customer, request.Sort, request.Variant).SingleOrDefault(row => row.Id == request.RowId);
-            if (row == null)
-            {
-                return NotFound();
-            }
-            var rows = new[] { row };
+            var rows = ReadOrders(request.Customer, request.Sort, request.Variant);
 
             var options = new ExcelExportOptions
             {
@@ -47,5 +46,9 @@ namespace FineUI.Core.Examples.RazorPages.Pages.GridExport
             };
             return await ExcelExporter.ExportAsync(rows, plan, options, HttpContext.RequestAborted);
         }
+
+        protected override IEnumerable<DemoOrder> ReadOrders(string customer, string sort, string variant) =>
+            OrderRows(customer, sort, FullOrderCount(customer), tiedAmounts: 3)
+                .Where(row => row.Status == "待审批");
     }
 }

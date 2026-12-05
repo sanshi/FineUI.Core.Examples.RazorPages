@@ -6,9 +6,9 @@ using static ExcelExportExamples.ExcelExampleData;
 
 namespace FineUI.Core.Examples.RazorPages.Pages.GridExport
 {
-    public sealed partial class ExportLimitsModel : ExcelExamplePageBase
+    public sealed partial class TypedCellsModel : ExcelExamplePageBase
     {
-        public ExportLimitsModel() : base("OrderNo", "CustomerName", "Amount")
+        public TypedCellsModel() : base("OrderNo", "Amount", "CreatedAt")
         {
         }
 
@@ -22,7 +22,6 @@ namespace FineUI.Core.Examples.RazorPages.Pages.GridExport
             var profile = new ExcelProfile<DemoOrder>(new[]
             {
                 OrderNoColumn(),
-                CustomerColumn(),
                 AmountColumn(),
                 DateColumn()
             });
@@ -33,13 +32,10 @@ namespace FineUI.Core.Examples.RazorPages.Pages.GridExport
 
             var rows = PageRows(ReadOrders(request.Customer, request.Sort, request.Variant), request.PageIndex);
 
-            var defaults = new ExcelExportOptions();
             var options = new ExcelExportOptions
             {
                 Engine = ExcelEngine.MiniExcel,
-                FileName = "订单-MiniExcel.xlsx",
-                MaxRows = request.Variant == "rows" ? 2 : defaults.MaxRows,
-                MaxFileBytes = request.Variant == "bytes" ? 200 : defaults.MaxFileBytes
+                FileName = "订单-MiniExcel.xlsx"
             };
             return await ExcelExporter.ExportAsync(rows, plan, options, HttpContext.RequestAborted);
         }
