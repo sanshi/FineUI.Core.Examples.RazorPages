@@ -8,8 +8,9 @@
 
 @section body {
     <f:Grid ID="Grid1" Title="分批核单" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id" DataSource="@CellMenuOrders.GetDispatchRows()"
-        EnableRowHeader="true" HighlightCellSelectionHeaders="true" EnableColumnLines="true" CellSelectionMode="Range" EnableCellSelectAll="true"
-        AllowPaging="true" PageSize="8" EnableCellCopy="true" ShowSelectedRow="false" ShowSelectedCell="true" ShowSelectionMessage="true">
+        EnableRowHeader="true" SelectCellsOnColumnHeaderClick="true" HighlightCellSelectionHeaders="true" EnableColumnLines="true" CellSelectionMode="Range"
+        EnableCellSelectAll="true" AllowPaging="true" PageSize="8" EnableCellCopy="true" ShowSelectedRow="false" ShowSelectedCell="true"
+        ShowSelectionMessage="true">
         <Listeners>
             <f:Listener Event="beforerowclick" Handler="cancelExampleGridRowClick" />
         </Listeners>

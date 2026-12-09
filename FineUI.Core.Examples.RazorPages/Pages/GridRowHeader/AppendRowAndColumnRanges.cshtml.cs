@@ -1,6 +1,6 @@
 namespace FineUI.Core.Examples.RazorPages.Pages.GridRowHeader
 {
-    public class SelectNonAdjacentRowsModel : PageBase
+    public class AppendRowAndColumnRangesModel : PageBase
     {
     }
 }
