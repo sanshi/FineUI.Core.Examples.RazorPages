@@ -8,7 +8,7 @@
 
 @section body {
     <f:Grid ID="Grid1" Title="客服排班" IsFluid="true" ShowBorder="true" ShowHeader="true" DataIDField="Id"
-        AllowCellEditing="true" ClicksToEdit="2" EnableCellRangeSelection="true" EnableCellFillHandle="true"
+        AllowCellEditing="true" ClicksToEdit="2" CellSelectionMode="Range" EnableCellFillHandle="true"
         ShowSelectedCell="true" ShowSelectedRow="false" DataSource="@ViewBag.Grid1DataSource"
         OnAfterEdit="@Url.Handler("Grid1_AfterEdit")" OnAfterEditFields="Grid1">
         <Columns>
