@@ -9,7 +9,7 @@
 @section body {
     <f:Grid ID="Grid1" Title="客服排班" IsFluid="true" ShowBorder="true" ShowHeader="true" DataIDField="Id"
         AllowCellEditing="true" ClicksToEdit="2" CellSelectionMode="Range" EnableCellFillHandle="true"
-        ShowSelectedCell="true" ShowSelectedRow="false" DataSource="@ViewBag.Grid1DataSource"
+ ShowSelectedRow="false" DataSource="@ViewBag.Grid1DataSource"
         OnAfterEdit="@Url.Handler("Grid1_AfterEdit")" OnAfterEditFields="Grid1">
         <Columns>
             <f:RenderField ColumnID="Day" DataField="Day" HeaderText="日期" Width="100" EnableColumnEdit="false" />
