@@ -9,7 +9,7 @@
 @section body {
     <f:Grid ID="Grid1" Title="待复核订单" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id" DataSource="@CellRangeOrders.GetHeaderRows()"
         CellSelectionMode="Multiple" EnableRowHeader="true" EnableColumnLines="true"
-        ShowSelectedRow="false" ShowSelectionMessage="true">
+ ShowSelectionMessage="true">
         <Listeners>
             <f:Listener Event="beforerowclick" Handler="cancelExampleGridRowClick" />
         </Listeners>
