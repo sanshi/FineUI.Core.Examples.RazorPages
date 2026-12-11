@@ -7,7 +7,7 @@
 
 @section body {
 
-    <f:Grid ID="Grid1" IsFluid="true" ShowBorder="true" ShowHeader="true" Title="表格（跨页选中行）" DataIDField="Id" DataTextField="Name" EnableCheckBoxSelect="true"
+    <f:Grid ID="Grid1" CellSelectionMode="Single" IsFluid="true" ShowBorder="true" ShowHeader="true" Title="表格（跨页选中行）" DataIDField="Id" DataTextField="Name" EnableCheckBoxSelect="true"
         AllowPaging="true" PageSize="5" IsDatabasePaging="true" KeepCurrentSelection="true" ClearSelectionBeforePaging="false" KeepPagedSelection="true"
         RecordCount="@ViewBag.Grid1RecordCount" DataSource="@ViewBag.Grid1DataSource" OnPageIndexChanged="@Url.Handler("Grid1_PageIndexChanged")"
         OnPageIndexChangedFields="Grid1">

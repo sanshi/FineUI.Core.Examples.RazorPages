@@ -17,7 +17,7 @@
 @section body {
     <f:Grid ID="Grid1" Title="订单明细" IsFluid="true" ShowBorder="true" ShowHeader="true" DataIDField="Id"
         AllowCellEditing="true" ClicksToEdit="2" EnableCellPaste="true"
-        ShowSelectedCell="true" ShowSelectedRow="false" DataSource="@ViewBag.Grid1DataSource"
+        CellSelectionMode="Single" EnableRowSelection="false" DataSource="@ViewBag.Grid1DataSource"
         OnAfterEdit="@Url.Handler("Grid1_AfterEdit")" OnAfterEditFields="Grid1">
         <Columns>
             <f:RenderField ColumnID="Code" DataField="Code" HeaderText="编号" Width="110">
