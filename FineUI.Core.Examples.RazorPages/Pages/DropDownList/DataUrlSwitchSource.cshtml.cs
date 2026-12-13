@@ -12,13 +12,18 @@ namespace FineUI.Core.Examples.RazorPages.Pages.DropDownList
 
         public IActionResult OnPostBtnChangeSource_Click()
         {
-            UIHelper.DropDownList("ddlCustomer").DataUrl(Url.Content("~/DropDownList/DataUrlData?source=second"));
+            // 先要求从候选项选择，再让新数据源按当前客户编号回显名称。
+            var customer = UIHelper.DropDownList("ddlCustomer");
+            customer.ForceSelection(true);
+            customer.DataUrl(Url.Content("~/DropDownList/DataUrlData?source=second"));
             return UIHelper.Result();
         }
 
         public IActionResult OnPostBtnRestoreSource_Click()
         {
-            UIHelper.DropDownList("ddlCustomer").DataUrl(Url.Content("~/DropDownList/DataUrlData?source=first"));
+            var customer = UIHelper.DropDownList("ddlCustomer");
+            customer.ForceSelection(true);
+            customer.DataUrl(Url.Content("~/DropDownList/DataUrlData?source=first"));
             return UIHelper.Result();
         }
 
