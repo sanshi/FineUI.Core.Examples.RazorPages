@@ -37,43 +37,25 @@ namespace FineUI.Core.Examples.RazorPages.Pages.DropDownBox
 
         #endregion
 
-        public IActionResult OnPostTtbSearch_Trigger1Click(string[] Grid1_fields, int Grid1_pageIndex)
+        public IActionResult OnPostGrid1_DoReBind(string[] Grid1_fields, int Grid1_pageIndex, string tbxSearch)
         {
-            var ttbSearchBox = UIHelper.TwinTriggerBox("ttbSearch");
-
-            ttbSearchBox.Text(String.Empty);
-            ttbSearchBox.ShowTrigger1(false);
-
-            ReBindGrid(Grid1_fields, Grid1_pageIndex, String.Empty);
-
-            return UIHelper.Result();
-        }
-
-        public IActionResult OnPostGrid1_DoReBind(string[] Grid1_fields, int Grid1_pageIndex, string ttbSearch)
-        {
-            // 如果搜索文本存在，确保显示第一个触发器按钮（清空按钮）
-            if (!String.IsNullOrEmpty(ttbSearch))
-            {
-                UIHelper.TwinTriggerBox("ttbSearch").ShowTrigger1(true);
-            }
-
-            ReBindGrid(Grid1_fields, Grid1_pageIndex, ttbSearch);
+            ReBindGrid(Grid1_fields, Grid1_pageIndex, tbxSearch);
 
             return UIHelper.Result();
         }
 
 
-        private void ReBindGrid(string[] Grid1_fields, int Grid1_pageIndex, string ttbSearch)
+        private void ReBindGrid(string[] Grid1_fields, int Grid1_pageIndex, string tbxSearch)
         {
             var grid1 = UIHelper.Grid("Grid1");
 
-            var recordCount = DataSourceUtil.GetTotalCount(ttbSearch);
+            var recordCount = DataSourceUtil.GetTotalCount(tbxSearch);
 
             // 1.设置总项数（数据库分页回发时，如果总记录数不变，可以不设置RecordCount）
             grid1.RecordCount(recordCount);
 
             // 2.获取当前分页数据
-            var dataSource = DataSourceUtil.GetPagedDataTable(pageIndex: Grid1_pageIndex, pageSize: 5,  searchKeyword: ttbSearch);
+            var dataSource = DataSourceUtil.GetPagedDataTable(pageIndex: Grid1_pageIndex, pageSize: 5,  searchKeyword: tbxSearch);
             grid1.DataSource(dataSource, Grid1_fields);
         }
 

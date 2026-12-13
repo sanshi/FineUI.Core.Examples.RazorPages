@@ -37,36 +37,18 @@ namespace FineUI.Core.Examples.RazorPages.Pages.DropDownBox
 
         #endregion
 
-        public IActionResult OnPostTtbSearch_Trigger1Click(string[] Grid1_fields, int Grid1_pageIndex, string rblAtSchool)
+        public IActionResult OnPostGrid1_DoReBind(string[] Grid1_fields, int Grid1_pageIndex, string tbxSearch, string rblAtSchool)
         {
-            var ttbSearchBox = UIHelper.TwinTriggerBox("ttbSearch");
-
-            ttbSearchBox.Text(String.Empty);
-            ttbSearchBox.ShowTrigger1(false);
-
-            ReBindGrid(Grid1_fields, Grid1_pageIndex, String.Empty, rblAtSchool);
+            ReBindGrid(Grid1_fields, Grid1_pageIndex, tbxSearch, rblAtSchool);
 
             return UIHelper.Result();
         }
 
-        public IActionResult OnPostGrid1_DoReBind(string[] Grid1_fields, int Grid1_pageIndex, string ttbSearch, string rblAtSchool)
-        {
-            // 如果搜索文本存在，确保显示第一个触发器按钮（清空按钮）
-            if (!String.IsNullOrEmpty(ttbSearch))
-            {
-                UIHelper.TwinTriggerBox("ttbSearch").ShowTrigger1(true);
-            }
-
-            ReBindGrid(Grid1_fields, Grid1_pageIndex, ttbSearch, rblAtSchool);
-
-            return UIHelper.Result();
-        }
-
-        private void ReBindGrid(string[] Grid1_fields, int Grid1_pageIndex, string ttbSearch, string rblAtSchool)
+        private void ReBindGrid(string[] Grid1_fields, int Grid1_pageIndex, string tbxSearch, string rblAtSchool)
         {
             var grid1 = UIHelper.Grid("Grid1");
 
-            var recordCount = GetTotalCount(ttbSearch, rblAtSchool);
+            var recordCount = GetTotalCount(tbxSearch, rblAtSchool);
 
             // 1.设置总项数（数据库分页回发时，如果总记录数不变，可以不设置RecordCount）
             grid1.RecordCount(recordCount);
@@ -74,7 +56,7 @@ namespace FineUI.Core.Examples.RazorPages.Pages.DropDownBox
             // 2.获取当前分页数据
             var dataSource = GetPagedDataTable(pageIndex: Grid1_pageIndex,
                 pageSize: 5, 
-                ttbSearch: ttbSearch, rblAtSchool: rblAtSchool);
+                tbxSearch: tbxSearch, rblAtSchool: rblAtSchool);
             grid1.DataSource(dataSource, Grid1_fields);
         }
 
@@ -109,9 +91,9 @@ namespace FineUI.Core.Examples.RazorPages.Pages.DropDownBox
         /// 模拟返回总项数
         /// </summary>
         /// <returns></returns>
-        private int GetTotalCount(string ttbSearch, string rblAtSchool)
+        private int GetTotalCount(string tbxSearch, string rblAtSchool)
         {
-            return GetSource(ttbSearch, rblAtSchool).Rows.Count;
+            return GetSource(tbxSearch, rblAtSchool).Rows.Count;
         }
 
         /// <summary>
@@ -127,9 +109,9 @@ namespace FineUI.Core.Examples.RazorPages.Pages.DropDownBox
         /// 模拟数据库分页（实际项目中请直接使用SQL语句返回分页数据！）
         /// </summary>
         /// <returns></returns>
-        private DataTable GetPagedDataTable(int pageIndex, int pageSize, string ttbSearch, string rblAtSchool)
+        private DataTable GetPagedDataTable(int pageIndex, int pageSize, string tbxSearch, string rblAtSchool)
         {
-            DataTable table = GetSource(ttbSearch, rblAtSchool);
+            DataTable table = GetSource(tbxSearch, rblAtSchool);
 
             int recordCount = table.Rows.Count;
             pageIndex = DataSourceUtil.ValidatePageIndex(pageIndex, pageSize, recordCount);
@@ -149,7 +131,7 @@ namespace FineUI.Core.Examples.RazorPages.Pages.DropDownBox
             return paged;
         }
 
-        private DataTable GetSource(string ttbSearch, string rblAtSchool)
+        private DataTable GetSource(string tbxSearch, string rblAtSchool)
         {
             DataTable table2 = DataSourceUtil.GetDataTable2();
 
@@ -157,10 +139,10 @@ namespace FineUI.Core.Examples.RazorPages.Pages.DropDownBox
 
             List<string> filters = new List<string>();
 
-            if (!String.IsNullOrEmpty(ttbSearch))
+            if (!String.IsNullOrEmpty(tbxSearch))
             {
                 // RowFilter的用法：http://www.csharp-examples.net/dataview-rowfilter/
-                filters.Add(String.Format("Name LIKE '*{0}*'", DataSourceUtil.EscapeLikeValue(ttbSearch)));
+                filters.Add(String.Format("Name LIKE '*{0}*'", DataSourceUtil.EscapeLikeValue(tbxSearch)));
             }
 
 

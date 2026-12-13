@@ -43,18 +43,12 @@ namespace FineUI.Core.Examples.RazorPages.Pages.IFrame
             // 重新绑定表格数据（模拟）
             AutoBindGrid(Grid1_sourceKey, Grid1_fields);
 
-            var ttbSearch = UIHelper.TwinTriggerBox("ttbSearch");
-            if (type == "trigger1")
+            if (type == "clear")
             {
-                ttbSearch.Text(String.Empty);
-                ttbSearch.ShowTrigger1(false);
-
                 ShowNotify("取消检索关键词");
             }
-            else if (type == "trigger2")
+            else if (type == "search")
             {
-                ttbSearch.ShowTrigger1(true);
-
                 var triggerValue = typeParams.Value<string>("triggerValue");
                 ShowNotify("检索关键词：" + triggerValue);
             }

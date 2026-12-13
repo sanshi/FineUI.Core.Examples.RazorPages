@@ -18,13 +18,12 @@
                 <Rows>
                     <f:FormRow>
                         <Items>
-                            <f:TwinTriggerBox EmptyText="输入要搜索的关键词" ShowLabel="false" ID="ttbSearch" ShowTrigger1="false" Trigger1Icon="Clear"
-                                Trigger2Icon="Search">
+                            <f:TriggerBox EmptyText="输入要搜索的关键词" ShowLabel="false" ID="tbxSearch" AutoShowClearIcon="true" TriggerIcon="Search">
                                 <Listeners>
-                                    <f:Listener Event="trigger1click" Handler="onTrigger1Click"></f:Listener>
-                                    <f:Listener Event="trigger2click" Handler="onTrigger2Click"></f:Listener>
+                                    <f:Listener Event="cleariconclick" Handler="onClearIconClick"></f:Listener>
+                                    <f:Listener Event="triggerclick" Handler="onTriggerClick"></f:Listener>
                                 </Listeners>
-                            </f:TwinTriggerBox>
+                            </f:TriggerBox>
                             <f:DropDownList ID="DropDownList1" ShowLabel="false">
                                 <Items>
                                     <f:ListItem Text="过滤条件一" Value="filter1" />
@@ -99,18 +98,18 @@
         }
 
 
-        function onTrigger1Click(event) {
-            doCustomPostBack('trigger1');
+        function onClearIconClick(event) {
+            doCustomPostBack('clear');
         }
 
-        function onTrigger2Click(event) {
+        function onTriggerClick(event) {
             var triggerValue = this.getValue();
             if (!triggerValue) {
                 F.alert('请输入搜索关键词！');
                 return;
             }
 
-            doCustomPostBack('trigger2', {
+            doCustomPostBack('search', {
                 triggerValue: triggerValue
             });
         }

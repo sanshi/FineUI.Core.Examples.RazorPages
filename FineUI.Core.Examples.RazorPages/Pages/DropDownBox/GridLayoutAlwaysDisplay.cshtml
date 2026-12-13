@@ -19,10 +19,10 @@
                         <Rows>
                             <f:FormRow>
                                 <Items>
-                                    <f:TwinTriggerBox Width="300" EmptyText="在姓名中查找" ShowLabel="false" ID="ttbSearch" ShowTrigger1="false" Trigger1Icon="Clear"
-                                        Trigger2Icon="Search" OnTrigger1Click="@Url.Handler("ttbSearch_Trigger1Click")" OnTrigger1ClickFields="Panel1"
-                                        OnTrigger2Click="@Url.Handler("Grid1_DoReBind")" OnTrigger2ClickFields="Panel1">
-                                    </f:TwinTriggerBox>
+                                    <f:TriggerBox Width="300" EmptyText="在姓名中查找" ShowLabel="false" ID="tbxSearch" AutoShowClearIcon="true" TriggerIcon="Search"
+                                        OnClearIconClick="@Url.Handler("Grid1_DoReBind")" OnClearIconClickFields="Panel1" OnTriggerClick="@Url.Handler("Grid1_DoReBind")"
+                                        OnTriggerClickFields="Panel1">
+                                    </f:TriggerBox>
                                     <f:RadioButtonList ID="rblAtSchool" Label="是否在校" OnSelectedIndexChanged="@Url.Handler("Grid1_DoReBind")"
                                         OnSelectedIndexChangedFields="Panel1">
                                         <f:RadioItem Text="全部" Value="-1" Selected="true" />
