@@ -36,9 +36,9 @@ namespace FineUI.Core.Examples.RazorPages.Pages.Form
         }
 
 
-        public IActionResult OnPostTwinTriggerBox1_Trigger1Click()
+        public IActionResult OnPostTwinTriggerBox1_ClearIconClick()
         {
-            // 点击 TwinTriggerBox 的取消按钮
+            // 点击独立清空按钮
             ShowNotify("取消搜索！");
 
             UpdateClientJSParameter("");
