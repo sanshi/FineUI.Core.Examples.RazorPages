@@ -1,68 +1,30 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace FineUI.Core.Examples.RazorPages.Pages.Form
 {
     public class TwinTriggerBoxBlurModel : PageBase
     {
-        public void OnGet()
+        public IActionResult OnPostSearch(string TwinTriggerBox1)
         {
-
-        }
-
-
-        
-
-        public IActionResult OnPostTwinTriggerBox1_Trigger2Click(string text)
-        {
-            // 点击 TwinTriggerBox 的搜索按钮
-            var TwinTriggerBox1 = UIHelper.TwinTriggerBox("TwinTriggerBox1");
-
-            if (!String.IsNullOrEmpty(text))
+            var keyword = TwinTriggerBox1?.Trim();
+            // 删除全部文字后失焦也会执行第二个按钮，此时应取消上次搜索。
+            if (string.IsNullOrEmpty(keyword))
             {
-                // 执行搜索动作
-                ShowNotify(String.Format("在关键词“{0}”中搜索", text));
-
-                TwinTriggerBox1.ShowTrigger1(true);
-
-                UpdateClientJSParameter(text);
-            }
-            else
-            {
-                ShowNotify("请输入你要搜索的关键词！");
+                return OnPostCancelSearch();
             }
 
+            UIHelper.TwinTriggerBox("TwinTriggerBox1").ShowTrigger1(true);
+            ShowNotify("在关键词“" + keyword + "”中搜索");
             return UIHelper.Result();
         }
 
-
-        public IActionResult OnPostTwinTriggerBox1_Trigger1Click()
+        public IActionResult OnPostCancelSearch()
         {
-            // 点击 TwinTriggerBox 的取消按钮
-            var TwinTriggerBox1 = UIHelper.TwinTriggerBox("TwinTriggerBox1");
-
-            
+            var field = UIHelper.TwinTriggerBox("TwinTriggerBox1");
+            field.Text("");
+            field.ShowTrigger1(false);
             ShowNotify("取消搜索！");
-
-            // 执行清空动作
-            TwinTriggerBox1.Text("");
-            TwinTriggerBox1.ShowTrigger1(false);
-
-            UpdateClientJSParameter("");
-
             return UIHelper.Result();
         }
-
-
-        // 更新客户端变量
-        private void UpdateClientJSParameter(string text)
-        {
-            global::FineUI.Core.PageContext.InvokeFunction("updateLastTriggerBoxValue", text);
-        }
-
     }
 }
