@@ -95,8 +95,9 @@
                                         <span class="breadcrumb-last">首页</span>
                                     </div>
                                     <div class="breadcrumb-icons">
-                                        <a data-qtip="查看页面描述和源代码" href="#" data-tool-action="onToolSourceCodeClick"><i
-                                                class="f-icon f-iconfont f-iconfont-code"></i></a>
+                                        <button type="button" class="f-tool f-tool-icon-only" data-source-code-toggle aria-label="页面描述和源代码" aria-pressed="false"
+                                            data-qtip="查看页面描述和源代码" data-tool-action="onToolSourceCodeClick"><i
+                                                class="f-icon f-iconfont f-iconfont-code"></i></button>
                                         <a data-qtip="刷新本页" href="#" data-tool-action="onToolRefreshClick"><i
                                                 class="f-icon f-iconfont f-iconfont-refresh"></i></a>
                                         <a data-qtip="在新标签页中打开" href="#" data-tool-action="onToolNewWindowClick"><i
@@ -247,8 +248,8 @@
                                     </f:Tab>
                                 </Tabs>
                                 <Tools>
-                                    <f:Tool IconFont="_Code" CssClass="tabtool viewcode" ToolTip="查看页面描述和源代码" ID="toolSourceCode"
-                                        ClickHandler="onToolSourceCodeClick"></f:Tool>
+                                    <f:Tool IconFont="_Code" CssClass="tabtool viewcode" ToolTip="查看页面描述和源代码" ID="toolSourceCode" EnablePress="true"
+                                        TabIndex="0" ClickHandler="onToolSourceCodeClick"></f:Tool>
                                     <f:Tool IconFont="_Refresh" CssClass="tabtool" ToolTip="刷新本页" ID="toolRefresh" ClickHandler="onToolRefreshClick"></f:Tool>
                                     <f:Tool IconFont="_NewTab" CssClass="tabtool" ToolTip="在新标签页中打开" ID="toolNewWindow" ClickHandler="onToolNewWindowClick">
                                     </f:Tool>
@@ -333,6 +334,7 @@
         var PARAMS = {
             mainPanel: 'mainPanel',
             mainTabStrip: 'mainTabStrip',
+            toolSourceCode: 'toolSourceCode',
             treeMenu: 'treeMenu',
             sidebarRegion: 'sidebarRegion',
             btnCollapseSidebar: 'btnCollapseSidebar',
@@ -362,7 +364,7 @@
             // 面包屑工具使用普通点击事件，严格 CSP 下不执行链接中的脚本。
             document.querySelectorAll('.breadcrumb-icons').forEach(element => {
                 element.addEventListener('click', function (event) {
-                    const item = event.target.closest('a[data-tool-action]');
+                    const item = event.target.closest('[data-tool-action]');
                     if (!item || !this.contains(item)) {
                         return;
                     }
