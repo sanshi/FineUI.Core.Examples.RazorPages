@@ -1,4 +1,3 @@
-using System;
 using Microsoft.AspNetCore.Mvc;
 
 namespace FineUI.Core.Examples.RazorPages.Pages.Form
@@ -9,21 +8,15 @@ namespace FineUI.Core.Examples.RazorPages.Pages.Form
         {
         }
 
-        public IActionResult OnPostTbxBill_Verify_Click(string tbxBill)
+        public IActionResult OnPostTbxProduct_Search_Click(string productCode)
         {
-            Alert.Show(tbxBill?.Trim() == "BX101" ? "校验通过" : "无权查看");
+            Alert.Show("查询：" + productCode);
             return UIHelper.Result();
         }
 
-        public IActionResult OnPostTbxBill_Details_Click(string tbxBill)
+        public IActionResult OnPostTbxProduct_Details_Click(string productCode)
         {
-            Alert.Show(tbxBill?.Trim() == "BX101" ? "交通费 80 元" : "无权查看");
-            return UIHelper.Result();
-        }
-
-        public IActionResult OnPostBtnSubmit_Click(string tbxBill)
-        {
-            Alert.Show("当前单号 " + System.Net.WebUtility.HtmlEncode(tbxBill));
+            Alert.Show("详情：" + productCode);
             return UIHelper.Result();
         }
     }
