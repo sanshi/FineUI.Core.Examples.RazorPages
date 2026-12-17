@@ -53,7 +53,7 @@ namespace FineUI.Core.Examples.RazorPages.Pages.DataModel
             // 它同时是 over-posting 的防线：绑定器会把构造 POST 里任何 Student.* 字段灌进这个空壳，
             // 但只有这里显式抄过去的字段才会落库。
             // 主键由页面上的隐藏字段随回发带回，客户端可以篡改成任意值——回发路径没有 OnGet，
-            // 所以「当前用户能不能编辑这条记录」必须在这里再判一次（真实项目：无权则 ShowNotify + return）。
+            // 保存前要再次检查当前用户是否有权编辑这条记录。无权时用 Alert 说明原因并立即返回。
             var stored = StudentStore.Find(Student.Id);
             if (stored == null)
             {
