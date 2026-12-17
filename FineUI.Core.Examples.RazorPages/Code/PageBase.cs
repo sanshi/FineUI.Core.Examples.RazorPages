@@ -112,11 +112,11 @@ namespace FineUI.Core.Examples.RazorPages
         }
 
         // 桌面端通知：构建统一配置的 Notify（消息由调用方分别按普通文本 / 可信 HTML 设置）
-        private Notify CreateNotify(MessageBoxIcon messageIcon, Target target)
+        private Notify CreateNotify(MessageBoxKind messageKind, Target target)
         {
             Notify n = new Notify();
             n.Target = target;
-            n.MessageBoxIcon = messageIcon;
+            n.MessageBoxKind = messageKind;
             n.PositionX = Position.Center;
             n.PositionY = Position.Top;
             n.DisplayMilliseconds = 3000;
@@ -129,23 +129,23 @@ namespace FineUI.Core.Examples.RazorPages
         /// </summary>
         public virtual void ShowNotify(string message)
         {
-            ShowNotify(message, MessageBoxIcon.Information);
+            ShowNotify(message, MessageBoxKind.Information);
         }
 
         /// <summary>
         /// 显示通知对话框（普通文本，HTML 转义）
         /// </summary>
-        public virtual void ShowNotify(string message, MessageBoxIcon messageIcon)
+        public virtual void ShowNotify(string message, MessageBoxKind messageKind)
         {
-            ShowNotify(message, messageIcon, Target.Top);
+            ShowNotify(message, messageKind, Target.Top);
         }
 
         /// <summary>
         /// 显示通知对话框（普通文本，HTML 转义）
         /// </summary>
-        public virtual void ShowNotify(string message, MessageBoxIcon messageIcon, Target target)
+        public virtual void ShowNotify(string message, MessageBoxKind messageKind, Target target)
         {
-            Notify n = CreateNotify(messageIcon, target);
+            Notify n = CreateNotify(messageKind, target);
             n.Message = message;
             n.Show();
         }
@@ -155,23 +155,23 @@ namespace FineUI.Core.Examples.RazorPages
         /// </summary>
         public virtual void ShowNotify(RawHtml message)
         {
-            ShowNotify(message, MessageBoxIcon.Information);
+            ShowNotify(message, MessageBoxKind.Information);
         }
 
         /// <summary>
         /// 显示通知对话框（可信 HTML，原样输出不转义）
         /// </summary>
-        public virtual void ShowNotify(RawHtml message, MessageBoxIcon messageIcon)
+        public virtual void ShowNotify(RawHtml message, MessageBoxKind messageKind)
         {
-            ShowNotify(message, messageIcon, Target.Top);
+            ShowNotify(message, messageKind, Target.Top);
         }
 
         /// <summary>
         /// 显示通知对话框（可信 HTML，原样输出不转义）
         /// </summary>
-        public virtual void ShowNotify(RawHtml message, MessageBoxIcon messageIcon, Target target)
+        public virtual void ShowNotify(RawHtml message, MessageBoxKind messageKind, Target target)
         {
-            Notify n = CreateNotify(messageIcon, target);
+            Notify n = CreateNotify(messageKind, target);
             n.MessageRawHtml = message;
             n.Show();
         }

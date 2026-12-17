@@ -57,7 +57,7 @@ namespace FineUI.Core.Examples.RazorPages.Pages.DataModel
             var stored = StudentStore.Find(Student.Id);
             if (stored == null)
             {
-                ShowNotify("该学生不存在或已被删除！", MessageBoxIcon.Error);
+                ShowNotify("该学生不存在或已被删除！", MessageBoxKind.Error);
                 return UIHelper.Result();
             }
 
@@ -69,7 +69,7 @@ namespace FineUI.Core.Examples.RazorPages.Pages.DataModel
             stored.EntranceDate = Student.EntranceDate;
 
             StudentStore.Update(stored);
-            ShowNotify(String.Format("保存成功！ID={0}，姓名={1}", stored.Id, stored.Name), MessageBoxIcon.Success);
+            ShowNotify(String.Format("保存成功！ID={0}，姓名={1}", stored.Id, stored.Name), MessageBoxKind.Success);
 
             return UIHelper.Result();
         }

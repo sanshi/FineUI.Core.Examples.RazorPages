@@ -22,11 +22,11 @@ namespace FineUI.Core.Examples.RazorPages.Pages.Mobile.Form
         {
             if (values["tbxUserName"] == "admin" && values["tbxPassword"] == "admin")
             {
-                ShowNotify("成功登录！", MessageBoxIcon.Success);
+                ShowNotify("成功登录！", MessageBoxKind.Success);
             }
             else
             {
-                ShowNotify("用户名或密码错误！", MessageBoxIcon.Error);
+                ShowNotify("用户名或密码错误！", MessageBoxKind.Error);
             }
 
             return UIHelper.Result();

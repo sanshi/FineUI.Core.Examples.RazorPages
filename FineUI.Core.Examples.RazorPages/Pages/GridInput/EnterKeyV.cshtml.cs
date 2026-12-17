@@ -31,7 +31,7 @@ namespace FineUI.Core.Examples.RazorPages.Pages.GridInput
 
             sb.Append("</table>");
 
-            ShowNotify(new RawHtml(sb.ToString()), MessageBoxIcon.None);
+            ShowNotify(new RawHtml(sb.ToString()), MessageBoxKind.None);
 
             return UIHelper.Result();
         }

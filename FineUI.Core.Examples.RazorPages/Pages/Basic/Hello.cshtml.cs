@@ -16,7 +16,7 @@ namespace FineUI.Core.Examples.RazorPages.Pages.Basic
 
         public IActionResult OnPostBtnHello_Click()
         {
-            Alert.Show("你好 FineUI！", MessageBoxIcon.Warning);
+            Alert.Show("你好 FineUI！", MessageBoxKind.Warning);
 
             return UIHelper.Result();
         }
@@ -24,7 +24,7 @@ namespace FineUI.Core.Examples.RazorPages.Pages.Basic
         
         public IActionResult OnPostBtnHello2_Click()
         {
-            Alert.ShowInTop("你好 FineUI！", MessageBoxIcon.Information);
+            Alert.ShowInTop("你好 FineUI！", MessageBoxKind.Information);
 
             return UIHelper.Result();
         }

@@ -22,7 +22,7 @@ namespace FineUI.Core.Examples.RazorPages.Pages.Message
             Alert alert = new Alert();
             alert.Message = values["tbxMessage"];
             alert.Title = values["tbxTitle"];
-            alert.MessageBoxIcon = (MessageBoxIcon)Enum.Parse(typeof(MessageBoxIcon), values["rblMessageBoxIcon"], true);
+            alert.MessageBoxKind = (MessageBoxKind)Enum.Parse(typeof(MessageBoxKind), values["rblMessageBoxKind"], true);
             alert.Target = (Target)Enum.Parse(typeof(Target), values["rblTarget"], true);
 
             if (!String.IsNullOrEmpty(values["nbWidth"]))

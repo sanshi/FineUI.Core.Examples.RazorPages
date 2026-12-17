@@ -18,7 +18,7 @@ namespace FineUI.Core.Examples.RazorPages.Pages.Message
             Notify notify = new Notify();
             notify.Message = values["tbxMessage"];
 
-            notify.MessageBoxIcon = (MessageBoxIcon)Enum.Parse(typeof(MessageBoxIcon), values["ddlMessageBoxIcon"], true);
+            notify.MessageBoxKind = (MessageBoxKind)Enum.Parse(typeof(MessageBoxKind), values["ddlMessageBoxKind"], true);
             notify.Target = (Target)Enum.Parse(typeof(Target), values["ddlTarget"], true);
 
 

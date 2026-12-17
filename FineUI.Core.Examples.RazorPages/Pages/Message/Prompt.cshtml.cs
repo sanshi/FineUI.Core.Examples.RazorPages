@@ -22,7 +22,7 @@ namespace FineUI.Core.Examples.RazorPages.Pages.Message
             Prompt prompt = new Prompt();
             prompt.Message = values["tbxMessage"];
             prompt.Title = values["tbxTitle"];
-            prompt.MessageBoxIcon = (MessageBoxIcon)Enum.Parse(typeof(MessageBoxIcon), values["rblMessageBoxIcon"], true);
+            prompt.MessageBoxKind = (MessageBoxKind)Enum.Parse(typeof(MessageBoxKind), values["rblMessageBoxKind"], true);
             prompt.Target = (Target)Enum.Parse(typeof(Target), values["rblTarget"], true);
 
             if (Convert.ToBoolean(values["cbxIsMultiLine"]))

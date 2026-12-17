@@ -104,7 +104,7 @@ namespace FineUI.Core.Examples.RazorPages.Pages.GridInput
 
             sb.AppendFormat("<div style=\"text-align:center;\">共 {0} 件商品，总计 ¥{1}</div>", totalNumber, totalPrice.ToString("F2"));
 
-            ShowNotify(new RawHtml(sb.ToString()), MessageBoxIcon.Information);
+            ShowNotify(new RawHtml(sb.ToString()), MessageBoxKind.Information);
 
             return UIHelper.Result();
         }
