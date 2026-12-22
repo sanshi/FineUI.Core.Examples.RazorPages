@@ -20,22 +20,12 @@ namespace FineUI.Core.Examples.RazorPages.Pages.GridFind
             return BindPage(Grid1_fields, Grid1_pageIndex, hfYear);
         }
 
-        public IActionResult OnPostBtnSearch_Click(string[] Grid1_fields, string tbxYear)
+        public IActionResult OnPostTbxYear_Search(string[] Grid1_fields, string tbxYear)
         {
-            return ApplyYear(Grid1_fields, (tbxYear ?? string.Empty).Trim());
-        }
-
-        public IActionResult OnPostBtnClear_Click(string[] Grid1_fields)
-        {
-            UIHelper.TextBox("tbxYear").Text(string.Empty);
-            return ApplyYear(Grid1_fields, string.Empty);
-        }
-
-        private IActionResult ApplyYear(string[] fields, string year)
-        {
+            var year = (tbxYear ?? string.Empty).Trim();
             UIHelper.HiddenField("hfYear").Text(year);
             UIHelper.Grid("Grid1").PageIndex(0);
-            return BindPage(fields, 0, year);
+            return BindPage(Grid1_fields, 0, year);
         }
 
         private IActionResult BindPage(string[] fields, int pageIndex, string year)
