@@ -5,7 +5,7 @@ namespace FineUI.Core.Examples.RazorPages.Pages.GridFind
 {
     public class PageItemsModel : PageBase
     {
-        private const int StudentPageSize = 8;
+        private const int StudentPageSize = 16;
 
         public void OnGet()
         {
