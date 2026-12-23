@@ -1,16 +1,16 @@
 @page
-@model FineUI.Core.Examples.RazorPages.Pages.Tree.TreeFilterTextModel
+@model FineUI.Core.Examples.RazorPages.Pages.TreeQuickFilter.TextModel
 @{
-    ViewBag.Title = "读取和设置树过滤条件";
+    ViewBag.Title = "读取和设置树快速过滤条件";
 }
 
 @section body {
-    <f:Tree ID="Tree1" Title="读取和设置树过滤条件" IsFluid="true" ShowHeader="true" EnableCollapse="false" SelectedNodeID="zhumadian" Height="390" FilterText="大学"
+    <f:Tree ID="Tree1" Title="读取和设置树快速过滤条件" IsFluid="true" ShowHeader="true" EnableCollapse="false" SelectedNodeID="zhumadian" Height="390" QuickFilterText="大学"
         PersistNodes="false">
         <Toolbars>
             <f:Toolbar>
                 <Items>
-                    <f:TreeFilterBox ID="TreeFilterBox1" />
+                    <f:TreeQuickFilterBox ID="TreeQuickFilterBox1" />
                 </Items>
             </f:Toolbar>
         </Toolbars>
@@ -36,7 +36,7 @@
         </Nodes>
     </f:Tree>
     <br />
-    <f:Button ID="btnRead" Text="读取关键词" CssClass="marginr" OnClick="@Url.Handler("btnRead_Click")" OnClickParameter1="@(Parameter.FromFunction("keyword", "getFilterText"))" />
+    <f:Button ID="btnRead" Text="读取关键词" CssClass="marginr" OnClick="@Url.Handler("btnRead_Click")" OnClickParameter1="@(Parameter.FromFunction("keyword", "getQuickFilterText"))" />
     <f:Button ID="btnSet" Text="过滤陈庄" CssClass="marginr" OnClick="@Url.Handler("btnSet_Click")" />
     <f:Button ID="btnClear" Text="清空过滤" OnClick="@Url.Handler("btnClear_Click")" />
     <br />
@@ -46,8 +46,8 @@
 @section script {
     <script>
         // 按钮发起请求时读取已应用的条件，输入框中尚未确认的文字不会参与本次查询。
-        function getFilterText() {
-            return F('Tree1').getFilterText();
+        function getQuickFilterText() {
+            return F('Tree1').getQuickFilterText();
         }
     </script>
 }
@@ -57,7 +57,7 @@
         <p>树在浏览器中过滤，只有点击操作按钮才回发，由后台读取或更新已生效的关键词。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>读取和更新关键词</h3>
         <ol>
-            <li>在<strong class="example-control-reference" data-example-control="Tree1" title="读取和设置树过滤条件">读取和设置树过滤条件</strong>中将初始的 <code>大学</code> 改为
+            <li>在<strong class="example-control-reference" data-example-control="Tree1" title="读取和设置树快速过滤条件">读取和设置树快速过滤条件</strong>中将初始的 <code>大学</code> 改为
                 <code>合肥</code>，等树只显示合肥市和上级路径后，点击<strong class="example-control-reference" data-example-control="btnRead"
                     title="读取关键词">读取关键词</strong>。<br />结果：后台读取并显示当前关键词为合肥。
             </li>
@@ -67,11 +67,12 @@
         </ol>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
-            <li><code>FilterText</code>（<strong class="example-control-reference" data-example-control="Tree1" title="读取和设置树过滤条件">读取和设置树过滤条件</strong>）：初始为
+            <li><code>QuickFilterText</code>（<strong class="example-control-reference" data-example-control="Tree1"
+                    title="读取和设置树快速过滤条件">读取和设置树快速过滤条件</strong>）：初始为
                 <code>大学</code>，打开页面时直接显示中国科学技术大学及其上级。
             </li>
-            <li><code>getFilterText()</code>（<strong class="example-control-reference" data-example-control="Tree1"
-                    title="读取和设置树过滤条件">读取和设置树过滤条件</strong>）：读取已确认的关键词，作为读取按钮的请求参数。</li>
+            <li><code>getQuickFilterText()</code>（<strong class="example-control-reference" data-example-control="Tree1"
+                    title="读取和设置树快速过滤条件">读取和设置树快速过滤条件</strong>）：读取已确认的关键词，作为读取按钮的请求参数。</li>
         </ul>
     </section>
 }

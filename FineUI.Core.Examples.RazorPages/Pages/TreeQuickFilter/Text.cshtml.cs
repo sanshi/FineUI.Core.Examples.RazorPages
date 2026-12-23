@@ -1,8 +1,8 @@
 using Microsoft.AspNetCore.Mvc;
 
-namespace FineUI.Core.Examples.RazorPages.Pages.Tree
+namespace FineUI.Core.Examples.RazorPages.Pages.TreeQuickFilter
 {
-    public class TreeFilterTextModel : PageBase
+    public class TextModel : PageBase
     {
         public IActionResult OnPostBtnRead_Click(string keyword)
         {
@@ -12,13 +12,13 @@ namespace FineUI.Core.Examples.RazorPages.Pages.Tree
 
         public IActionResult OnPostBtnSet_Click()
         {
-            UIHelper.Tree("Tree1").FilterText("陈庄");
+            UIHelper.Tree("Tree1").QuickFilterText("陈庄");
             return UIHelper.Result();
         }
 
         public IActionResult OnPostBtnClear_Click()
         {
-            UIHelper.Tree("Tree1").FilterText(string.Empty);
+            UIHelper.Tree("Tree1").QuickFilterText(string.Empty);
             return UIHelper.Result();
         }
     }
