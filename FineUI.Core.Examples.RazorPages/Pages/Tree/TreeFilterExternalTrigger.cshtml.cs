@@ -1,6 +1,6 @@
 namespace FineUI.Core.Examples.RazorPages.Pages.Tree
 {
-    public class TreeSearchExternalModel : PageBase
+    public class TreeFilterExternalTriggerModel : PageBase
     {
     }
 }

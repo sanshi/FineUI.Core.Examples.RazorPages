@@ -2,7 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace FineUI.Core.Examples.RazorPages.Pages.Tree
 {
-    public class TreeSearchTextModel : PageBase
+    public class TreeFilterTextModel : PageBase
     {
         public IActionResult OnPostBtnRead_Click(string keyword)
         {
